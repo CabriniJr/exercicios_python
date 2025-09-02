@@ -34,7 +34,7 @@ def rmBlank(p:str) -> str:
         a += lista[i]
     return a
 
-"""Exercício 7 - Preencher uma lista e retorn maior numero, menor , média"""
+"""Exercício 7 - 8 - Preencher uma lista e retorn maior numero, menor , média"""
 """Métódo min/ max / avarage meus"""
 def min(nums : list):
     menorNum = nums[0]
@@ -53,12 +53,27 @@ def max(nums : list):
 def avg(nums : list) ->float :
     return sum(nums)/float(len(nums))
 
+def numsPares(nums:list) ->int:
+    pares = 0
+    for i in range(len(nums)):
+        if(nums[i]%2 == 0):
+            pares += 1
+    return pares 
+
+def sumImpares(nums : list):
+    numsImpares = []
+    for i in range(len(nums)):
+        if(nums[i]%2 != 0){
+            numsImpares.append(nums[i])
+        }
+    return sum(numsImpares)
 
 def minMaxAvarage():
     nums = []
     for i in range(10):
         nums.append(int(input(f"Num {i+1}: ")))
     print(f"Mínimo: {min(nums)}\nMáximo: {max(nums)}\n Média: {avg(nums):2}")
+    print(f"Numeros pares: {numsPares(nums)}\nSomatório dos número impares {sumImpares(nums)}")
 
 
 

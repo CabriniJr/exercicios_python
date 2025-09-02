@@ -63,9 +63,9 @@ def numsPares(nums:list) ->int:
 def sumImpares(nums : list):
     numsImpares = []
     for i in range(len(nums)):
-        if(nums[i]%2 != 0){
+        if(nums[i]%2 != 0):
             numsImpares.append(nums[i])
-        }
+        
     return sum(numsImpares)
 
 def minMaxAvarage():
@@ -77,4 +77,53 @@ def minMaxAvarage():
 
 
 
+def gerarLista(tamanho:int) -> list:
+    lista = []
+    for i in range(tamanho):
+        lista.append(int(input(f"Número {i+1}")))
+    return lista
 
+"""Exercício 9 - pares impares"""
+
+def parImpar():
+    lista = gerarLista(10)
+    pares = []
+    impares = []
+    for i in range(len(lista)):
+        if(lista[i]%2 == 0):
+            pares.append(lista[i])
+        else:
+            impares.append(lista[i])
+    print(f"Pares: {pares}\n Impares: {impares}")
+
+"""Exercício 10 - nomes e idades"""
+def two():
+    nomes = []
+    idades = []
+    while(True):
+        nome = input("Digite seu nome: ")
+        if(nome == ''):
+            break
+        idade = int(input("Digite sua idade: "))
+        nomes.append(nome)
+        idades.append(idade)
+    print("\nMaiores de idade\n")
+    for i in range(len(nomes)):
+        if(idades[i] >= 18):
+            print(f"--> {nomes[i]}")
+
+
+"""Exercício 11 - concatenação de tuplas"""
+
+def gerarTupla(tamanho:int):
+    tupleList = gerarLista(tamanho)
+    return tuple(tupleList)
+
+def tupleConcat():
+    print("Tupla A")
+    a = gerarTupla(5)
+    print("Tupla B")
+    b = gerarTupla(5)
+    return a + b
+    
+print(tupleConcat())
